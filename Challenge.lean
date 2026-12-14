@@ -162,7 +162,7 @@ def IsVPL (L : Language α) : Prop :=
 
 end Language
 
-namespace Arxiv.«2604.22375»
+namespace Arxiv2604_22375
 
 variable {G : Type*} [Group G]
 
@@ -188,7 +188,7 @@ def IsSymmetric {X : Set G} (kind : X × Bool → VPLetter) : Prop :=
     (∀ a, kind a = .call → kind (letterInv a) = .ret) ∧
     (∀ a, kind a = .ret → kind (letterInv a) = .call)
 
-end Arxiv.«2604.22375»
+end Arxiv2604_22375
 
 namespace WrittenOnTheWallII.GraphConjecture111
 
@@ -249,7 +249,7 @@ theorem conjecture356 (T : SimpleGraph α) [DecidableRel T.Adj] (hT : T.IsTree)
 
 end WrittenOnTheWallII.GraphConjecture356
 
-namespace Arxiv.«2604.22375»
+namespace Arxiv2604_22375
 
 variable {G : Type*} [Group G]
 
@@ -263,4 +263,4 @@ theorem isRegular_preimage_of_isVPL (X : Set G) (hX : X.Finite)
     (preimage X S).IsRegular := by
   sorry
 
-end Arxiv.«2604.22375»
+end Arxiv2604_22375

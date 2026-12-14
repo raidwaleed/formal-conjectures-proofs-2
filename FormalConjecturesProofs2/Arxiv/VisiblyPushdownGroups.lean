@@ -347,7 +347,7 @@ theorem IsVPLOver.isRegular_of_group_preimage {G : Type*} [Group G]
 
 end Language
 
-namespace Arxiv.«2604.22375»
+namespace Arxiv2604_22375
 
 variable {G : Type*} [Group G]
 
@@ -410,4 +410,4 @@ theorem isRegular_preimage_of_isVPL (X : Set G) (hX : X.Finite)
       (hgen ▸ Subgroup.mem_top g)
   exact hkind.isRegular_of_group_preimage letterVal hsurj S
 
-end Arxiv.«2604.22375»
+end Arxiv2604_22375
