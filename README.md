@@ -1,17 +1,56 @@
-# Formal Conjectures Proofs (Batch 2)
+# Formalized Proofs of Six Statements from Written on the Wall II and Ciobanu–Turaev (arXiv:2604.22375)
 
-Standalone Mathlib-only (`v4.36.0`) Lean 4 formalizations of 5 previously open conjectures (6 target declarations) from `google-deepmind/formal-conjectures`:
+This standalone Lean 4 (`v4.36.0` / Mathlib) repository provides complete, sorry-free machine-checked proofs of six statements formalized in `google-deepmind/formal-conjectures` (four graph inequalities from Ermelinda DeLaViña's *Written on the Wall II* and two formal-language theorems on groups from Laura Ciobanu and Vladimir Turaev's preprint *Visibly pushdown languages in groups*, arXiv:2604.22375).
 
-1. **Written on the Wall II Conjecture 111** (`WrittenOnTheWallII.GraphConjecture111.conjecture111`, PR #10490)
-2. **Written on the Wall II Conjecture 157** (`WrittenOnTheWallII.GraphConjecture157.conjecture157`, PR #10484)
-3. **Written on the Wall II Conjecture 169** (`WrittenOnTheWallII.GraphConjecture169.conjecture169`, PR #10489)
-4. **Written on the Wall II Conjecture 356** (`WrittenOnTheWallII.GraphConjecture356.conjecture356`, PR #10486)
-5. **Ciobanu–Turaev (2026) Conjecture 1 & Theorem 2** (`Arxiv2604_22375.isRegular_preimage_of_isVPL` and `isRegular_preimage_of_isVPLOver_of_not_isSymmetric`, arXiv:2604.22375, PR #10492)
+At the time the corresponding pull requests were opened in `google-deepmind/formal-conjectures`, these five conjectures were tagged `research open` in that catalog; whether any of them had been independently resolved elsewhere in the mathematical literature has not been exhaustively surveyed, so this repository presents them simply as complete formal proofs of the named statements.
 
-## Build & Verification
+## Plain-Language Account of the Six Selected Theorems
+
+1. **Written on the Wall II, Conjecture 111** (`WrittenOnTheWallII.GraphConjecture111.conjecture111`, Formal Conjectures PR #10490)
+   - **Hypotheses:** `G` is a nonempty finite connected simple graph on a vertex type `α`. Let `S` be the set of vertices of maximum degree in the complement graph `Gᶜ` (equivalently, minimum degree in `G`), let `NS` be the set of vertices adjacent in `Gᶜ` to at least one vertex in `S`, and let `l(G)` denote the average over all vertices `v` of the independence number of the open neighborhood `N_G(v)`.
+   - **Conclusion:** The independence number `α(G)` satisfies `α(G) ≤ ⌈1 + |NS| · (l(G) − 1)⌉`.
+
+2. **Written on the Wall II, Conjecture 157** (`WrittenOnTheWallII.GraphConjecture157.conjecture157`, Formal Conjectures PR #10484)
+   - **Hypotheses:** `G` is a nonempty finite connected simple graph. For each vertex `v`, let `R(v)` be the set of vertices at graph distance equal to `radius(G)` from `v`, and let `maxE` be the maximum, over all central vertices `v` (those with `eccent(v) = radius(G)`), of the number of edges of `G` having both endpoints in `R(v)`. Let `pendant(G)` be the number of vertices of degree `1`, and let `Ls(G)` be the maximum number of leaves over all spanning trees of `G`.
+   - **Conclusion:** `pendant(G) + √(2 · maxE) ≤ Ls(G)`.
+
+3. **Written on the Wall II, Conjecture 169** (`WrittenOnTheWallII.GraphConjecture169.conjecture169`, Formal Conjectures PR #10489)
+   - **Hypotheses:** `G` is a finite connected simple graph with at least two vertices. For each vertex `v`, let `distEven(G, v)` count the number of vertices at even graph distance from `v`, and let `maxDistEven` and `minDistEven` be its maximum and minimum values over all vertices of `G`.
+   - **Conclusion:** `1 + maxDistEven − minDistEven ≤ Ls(G)`, where `Ls(G)` is the maximum number of leaves over all spanning trees of `G`.
+
+4. **Written on the Wall II, Conjecture 356** (`WrittenOnTheWallII.GraphConjecture356.conjecture356`, Formal Conjectures PR #10486)
+   - **Hypotheses:** `T` is a finite tree with more than two vertices (`2 < |V(T)|`). Let `L` be the set of leaves (degree-1 vertices) of `T`, let `P` be the set of vertices at positive distance from `L` (the non-leaf vertices), let `center(T)` be the graph center of `T`, and let `γ_t(T)` (`totalDominationNumber`) be the minimum size of a total dominating set of `T`.
+   - **Conclusion:** `|center(T)| · (∑_{v ∈ P} dist(v, L)) / |P| ≤ γ_t(T)`.
+
+5. **Ciobanu–Turaev (2026), Theorem 2 — Formalization** (`Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric`, Formal Conjectures PR #10492)
+   - **Hypotheses:** `G` is a group with a finite generating set `X`, `Σ = X × Bool` is the formal generating alphabet (generators and formal inverses) with evaluation projection `π : Σ* → G`, `S ⊆ G` is a subset, and `kind : Σ → {call, int, ret}` is a visibly pushdown alphabet partition that is **not symmetric** (a partition is symmetric if every call letter evaluates to an infinite-order element of `G` and formal inversion swaps call and return letters). The full preimage `π⁻¹(S)` is assumed to be a visibly pushdown language over `kind`.
+   - **Conclusion:** `π⁻¹(S)` is a regular language.
+   - **Role:** This formalizes Theorem 2 of Ciobanu–Turaev (arXiv:2604.22375).
+
+6. **Ciobanu–Turaev (2026), Conjecture 1 — Proof** (`Arxiv2604_22375.isRegular_preimage_of_isVPL`, Formal Conjectures PR #10492)
+   - **Hypotheses:** Under the same group setup (`G` finitely generated by `X`, `S ⊆ G`), the **non-symmetry assumption on the alphabet partition is dropped**: `π⁻¹(S)` is merely assumed to be a visibly pushdown language over *some* partition `kind : Σ → {call, int, ret}` (whether symmetric or non-symmetric).
+   - **Conclusion:** `π⁻¹(S)` is a regular language.
+   - **How the two regularity results differ:** Theorem 2 (`isRegular_preimage_of_isVPLOver_of_not_isSymmetric`) proves regularity only when the alphabet partition `kind` fails symmetry; Conjecture 1 (`isRegular_preimage_of_isVPL`) removes that hypothesis and covers symmetric partitions as well (proved by analyzing matched call/return stack behavior together with group inverses to show finite Myhill–Nerode index).
+
+## Relationship to Upstream Sources
+
+- **Mathematical sources:**
+  - Ermelinda DeLaViña, *Written on the Wall II* (Conjectures 111, 157, 169, 356): proved here.
+  - Laura Ciobanu and Vladimir Turaev, *Visibly pushdown languages in groups*, arXiv:2604.22375 (2026): Theorem 2 is formalized and Conjecture 1 is proved here.
+- **Upstream Lean repository (`google-deepmind/formal-conjectures`, Apache-2.0):**
+  - The Lean theorem statements and shared definitions (`SimpleGraph.pendantVertices`, `Ls`, `internalEdges`, `indepNeighborsCard`, `averageIndepNeighbors`, `l`, `distToSet`, `distEven`, `IsTotalDominating`, `IsTotalNDominatingSet`, `totalDominationNumber`, and the `VPA`/`IsVPL` definitions) are adapted from `google-deepmind/formal-conjectures` and the corresponding PRs (`#10484`, `#10486`, `#10489`, `#10490`, `#10492`).
+  - To satisfy Palomar's standalone challenge compilation contract, `Challenge.lean` imports only `Mathlib` and inlines the shared definitions verbatim, while `FormalConjecturesProofs2/Shared/` mirrors those definitions for the proof modules imported by `Solution.lean`.
+  - The namespace `Arxiv.«2604.22375»` from PR `#10492` is written `Arxiv2604_22375` here so all declaration names in `comparator.json` use canonical ASCII Lean identifier components; the theorem types are otherwise identical.
+
+## Review Status
+
+- All six proofs are machine-checked by Lean 4 (`v4.36.0`) and `lake comparator` using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and were checked by the author (`Raidh Shaaz Waleed`).
+- In `google-deepmind/formal-conjectures`, maintainer `bocowgill` reviewed the statement alignment and Lean proofs in PR `#10484` (Conjecture 157), PR `#10486` (Conjecture 356), PR `#10489` (Conjecture 169), and PR `#10490` (Conjecture 111) and requested moving the proofs into a Palomar-registered repository.
+- PR `#10492` (Ciobanu–Turaev Theorem 2 and Conjecture 1) has passed automated CI in `google-deepmind/formal-conjectures` and is awaiting maintainer review; those two declarations have been machine-checked and author-reviewed only.
+
+## Verification
 
 ```bash
 lake build
+lake comparator
 ```
-
-All 6 target declarations in `Solution` match `Challenge` identically and depend only on `[propext, Classical.choice, Quot.sound]`.
