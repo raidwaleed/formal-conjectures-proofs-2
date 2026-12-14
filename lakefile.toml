@@ -1,0 +1,27 @@
+name = "formal_conjectures_proofs_2"
+keywords = ["math"]
+defaultTargets = ["Challenge", "Solution", "FormalConjecturesProofs2"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "FormalConjecturesProofs2"
+globs = ["FormalConjecturesProofs2.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

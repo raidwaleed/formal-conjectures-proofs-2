@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalized Proofs of 5 Open Conjectures from Formal Conjectures (WOWII 111, 157, 169, 356 & Ciobanu-Turaev Conjecture 1)"
+  description: >-
+    Standalone Mathlib-only Lean 4 formalizations of 5 previously open research conjectures
+    (6 target declarations) from google-deepmind/formal-conjectures: Written on the Wall II
+    Conjectures 111, 157, 169, and 356, and Ciobanu-Turaev (2026) Conjecture 1 and Theorem 2
+    on visibly pushdown languages in groups (arXiv:2604.22375).
+  authors: ["Raidh Shaaz Waleed"]
+  responsible_maintainers: ["Raidh Shaaz Waleed"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.GR", "cs.FL"]
+  msc2020: ["05C05", "05C12", "05C69", "20F10", "68Q45"]
+
+sources:
+  - title: "Google DeepMind Formal Conjectures"
+    type: "other"
+    relationship: "formalizes"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    note: "Problem statements and shared FormalConjecturesForMathlib definitions are adapted under Apache-2.0."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proofs of all 6 solved research statements listed
+    in comparator.json using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: "AI agents drafted and verified the Lean 4 proofs against Mathlib v4.36.0."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation"
+  spend_usd: "not tracked"
+  notes: "Developed with substantial AI assistance; all proofs are machine-checked by Lean 4."
+
+fidelity:
+  divergences: >-
+    Each theorem statement matches the exact declaration type in google-deepmind/formal-conjectures.
+
+review:
+  status: "reviewed in Formal Conjectures PRs"
+  reviewers: ["bocowgill", "codrut3"]
+  notes: >-
+    Statements and proofs were submitted in google-deepmind/formal-conjectures
+    PRs #10484, #10486, #10489, #10490, and #10492 and packaged in this standalone
+    repository per CONTRIBUTING.md and Palomar registry guidelines.
+
+alignment:
+  statements:
+    - source: "Written on the Wall II Conjecture 111"
+      lean: "WrittenOnTheWallII.GraphConjecture111.conjecture111"
+      module: "Solution"
+      status: "proved"
+    - source: "Written on the Wall II Conjecture 157"
+      lean: "WrittenOnTheWallII.GraphConjecture157.conjecture157"
+      module: "Solution"
+      status: "proved"
+    - source: "Written on the Wall II Conjecture 169"
+      lean: "WrittenOnTheWallII.GraphConjecture169.conjecture169"
+      module: "Solution"
+      status: "proved"
+    - source: "Written on the Wall II Conjecture 356"
+      lean: "WrittenOnTheWallII.GraphConjecture356.conjecture356"
+      module: "Solution"
+      status: "proved"
+    - source: "Ciobanu-Turaev (2026) Theorem 2 (arXiv:2604.22375)"
+      lean: "Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric"
+      module: "Solution"
+      status: "proved"
+    - source: "Ciobanu-Turaev (2026) Conjecture 1 (arXiv:2604.22375)"
+      lean: "Arxiv.«2604.22375».isRegular_preimage_of_isVPL"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Lean 4, Mathlib, and Google DeepMind Formal Conjectures."

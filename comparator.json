@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture111.conjecture111",
+    "WrittenOnTheWallII.GraphConjecture157.conjecture157",
+    "WrittenOnTheWallII.GraphConjecture169.conjecture169",
+    "WrittenOnTheWallII.GraphConjecture356.conjecture356",
+    "Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric",
+    "Arxiv.«2604.22375».isRegular_preimage_of_isVPL"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
