@@ -1,8 +1,8 @@
 # Formalized Proofs of Six Statements from Written on the Wall II and Ciobanu–Turaev (arXiv:2604.22375)
 
-This standalone Lean 4 (`v4.36.0` / Mathlib) repository provides complete, sorry-free machine-checked proofs of six statements formalized in `google-deepmind/formal-conjectures` (four graph inequalities from Ermelinda DeLaViña's *Written on the Wall II* and two formal-language theorems on groups from Laura Ciobanu and Vladimir Turaev's preprint *Visibly pushdown languages in groups*, arXiv:2604.22375).
+This standalone Lean 4 (`v4.36.0` / Mathlib) repository provides complete, sorry-free machine-checked proofs of six statements formalized in `google-deepmind/formal-conjectures` (four graph inequalities from Ermelinda DeLaViña's *Written on the Wall II* and two formal-language theorems on groups from Laura Ciobanu and Daniel Turaev's preprint *Visibly pushdown languages in groups*, arXiv:2604.22375).
 
-At the time the corresponding pull requests were opened in `google-deepmind/formal-conjectures`, these five conjectures were tagged `research open` in that catalog; whether any of them had been independently resolved elsewhere in the mathematical literature has not been exhaustively surveyed, so this repository presents them simply as complete formal proofs of the named statements.
+When the corresponding pull requests were opened in `google-deepmind/formal-conjectures`, these five conjectures were tagged `research open` in that catalog. That tag does not establish novelty. **Conjecture 1 of Ciobanu–Turaev already had earlier public proofs**, listed [below](#earlier-public-proofs-of-conjecture-1). **Conjecture 356 also had an earlier proof** by Ryan Bethencourt. Other work on 157 and 169 is credited [below](#other-proofs-of-the-written-on-the-wall-ii-conjectures). No claim of priority is made for any of these results.
 
 ## Plain-Language Account of the Six Selected Theorems
 
@@ -32,11 +32,29 @@ At the time the corresponding pull requests were opened in `google-deepmind/form
    - **Conclusion:** `π⁻¹(S)` is a regular language.
    - **How the two regularity results differ:** Theorem 2 (`isRegular_preimage_of_isVPLOver_of_not_isSymmetric`) proves regularity only when the alphabet partition `kind` fails symmetry; Conjecture 1 (`isRegular_preimage_of_isVPL`) removes that hypothesis and covers symmetric partitions as well (proved by analyzing matched call/return stack behavior together with group inverses to show finite Myhill–Nerode index).
 
+## Earlier public proofs of Conjecture 1
+
+This is not the first public proof of Conjecture 1. These were posted before PR #10492 was opened on 14 December 2026:
+
+- [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/tree/5697c5af6a422ea6ded896ee2808414308178443/targets/ciobanu-2604.22375-conj1): written proof, commit dated 27 November 2026.
+- [Jac0xb/vpl-recognisable-conjecture-lean](https://github.com/Jac0xb/vpl-recognisable-conjecture-lean): Lean 4 proof, repository created 28 November 2026.
+- [the-omega-institute/trureturing#38055](https://github.com/the-omega-institute/trureturing/issues/38055): proof outline by ElonSG, opened 2 December 2026 and later updated to report a Lean check.
+- [lukeivers/visibly-pushdown-groups-lean4](https://github.com/lukeivers/visibly-pushdown-groups-lean4): Lean 4 proof of Conjecture 1 and Theorem 2, repository created 12 December 2026.
+
+This list comes from a search on 28 December 2026 and may be incomplete. The linked proofs were not rebuilt or audited here.
+
+## Other proofs of the Written on the Wall II conjectures
+
+- **356:** Ryan Bethencourt's [Lean proof](https://github.com/rbethencourt/wowii-356-proof) ([PALOMAR-2026-12-15-000039](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000039&version=1)) was verified by Palomar on 12 December 2026, before PR #10486 was opened on 13 December. PR #10486 was closed in favour of #10612, which links that proof.
+- **157:** Another proof is registered as [PALOMAR-2026-12-20-000163](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000163&version=1) and was linked upstream in #10992. PR #10484 was opened on 13 December 2026; which proof was completed first has not been established.
+- **169:** Marked as solved upstream in #10922, and PR #10489 was closed as superseded. PR #10489 was opened on 14 December 2026; which proof was completed first has not been established.
+- **111:** No other proof is known to the author, but no systematic search has been done.
+
 ## Relationship to Upstream Sources
 
 - **Mathematical sources:**
   - Ermelinda DeLaViña, *Written on the Wall II* (Conjectures 111, 157, 169, 356): proved here.
-  - Laura Ciobanu and Vladimir Turaev, *Visibly pushdown languages in groups*, arXiv:2604.22375 (2026): Theorem 2 is formalized and Conjecture 1 is proved here.
+  - Laura Ciobanu and Daniel Turaev, *Visibly pushdown languages in groups*, arXiv:2604.22375 (2026): Theorem 2 is formalized and Conjecture 1 is proved here.
 - **Upstream Lean repository (`google-deepmind/formal-conjectures`, Apache-2.0):**
   - The Lean theorem statements and shared definitions (`SimpleGraph.pendantVertices`, `Ls`, `internalEdges`, `indepNeighborsCard`, `averageIndepNeighbors`, `l`, `distToSet`, `distEven`, `IsTotalDominating`, `IsTotalNDominatingSet`, `totalDominationNumber`, and the `VPA`/`IsVPL` definitions) are adapted from `google-deepmind/formal-conjectures` and the corresponding PRs (`#10484`, `#10486`, `#10489`, `#10490`, `#10492`).
   - To satisfy Palomar's standalone challenge compilation contract, `Challenge.lean` imports only `Mathlib` and inlines the shared definitions verbatim, while `FormalConjecturesProofs2/Shared/` mirrors those definitions for the proof modules imported by `Solution.lean`.
@@ -46,7 +64,7 @@ At the time the corresponding pull requests were opened in `google-deepmind/form
 
 - All six proofs are machine-checked by Lean 4 (`v4.36.0`) and `lake comparator` using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and were checked by the author (`Raidh Shaaz Waleed`).
 - In `google-deepmind/formal-conjectures`, maintainer `bocowgill` reviewed the statement alignment and Lean proofs in PR `#10484` (Conjecture 157), PR `#10486` (Conjecture 356), PR `#10489` (Conjecture 169), and PR `#10490` (Conjecture 111) and requested moving the proofs into a Palomar-registered repository.
-- PR `#10492` (Ciobanu–Turaev Theorem 2 and Conjecture 1) has passed automated CI in `google-deepmind/formal-conjectures` and is awaiting maintainer review; those two declarations have been machine-checked and author-reviewed only.
+- PR `#10492` (Ciobanu–Turaev Theorem 2 and Conjecture 1) has passed automated CI in `google-deepmind/formal-conjectures` and has an approving review from `bocowgill`, but is not merged (as of 28 December 2026).
 
 ## Verification
 
