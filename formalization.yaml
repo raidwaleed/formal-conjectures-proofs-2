@@ -46,7 +46,7 @@ sources:
       google-deepmind/formal-conjectures at submission time; prior external literature resolution
       status is unknown.
   - title: "Visibly pushdown languages in groups"
-    authors: ["Laura Ciobanu", "Vladimir Turaev"]
+    authors: ["Laura Ciobanu", "Daniel Turaev"]
     id: "arXiv:2604.22375"
     type: "article"
     location: "Theorem 2"
@@ -57,7 +57,7 @@ sources:
       Ciobanu–Turaev (2026), showing regularity of a visibly pushdown group preimage π⁻¹(S) under a
       non-symmetric alphabet partition.
   - title: "Visibly pushdown languages in groups"
-    authors: ["Laura Ciobanu", "Vladimir Turaev"]
+    authors: ["Laura Ciobanu", "Daniel Turaev"]
     id: "arXiv:2604.22375"
     type: "article"
     location: "Conjecture 1"
